@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Darts Scoring (modular)</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>🎯 Darts Scoring (modular)</h1>
+        <div class="pill">Double-Out · Bust = ganzer Zug ungültig · internes Log</div>
+      </div>
+      <div class="seg">
+        <span class="label">Startscore</span>
+        <span class="status"><strong id="startScoreLbl">—</strong></span>
+        <span class="label">Aktiv</span>
+        <span class="status"><strong id="activeNameLbl">—</strong></span>
+      </div>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <div class="hd">
+          <h2>Spiel & Spieler</h2>
+          <div class="row" style="justify-content:flex-end">
+            <button class="small primary" id="btnSetup">Setup</button>
+            <button class="small good" id="btn301">Neues Spiel 301</button>
+            <button class="small good" id="btn501">Neues Spiel 501</button>
+            <button class="small" id="btnPrev">Zurück Spieler</button>
+            <button class="small" id="btnNext">Nächster Spieler</button>
+            <button class="small bad" id="btnReset">Reset Abend</button>
+          </div>
+        </div>
+        <div class="bd">
+          <table id="playersTable">
+            <thead>
+              <tr>
+                <th style="width:36%">Spieler (klick = aktiv)</th>
+                <th style="width:16%">Score</th>
+                <th style="width:20%">Ø Punkte/Dart</th>
+                <th style="width:18%">Matches</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+
+          <div class="note">
+            <b>Spielernamen</b> in die Felder schreiben (bis 10). Dann <b>Neues Spiel 301/501</b>.
+            <br/>Multiplikator: Standard <span class="mono">S</span>. Double/Triple per Button.
+            <br/><b>Zurück Spieler</b> macht ein <u>Undo</u>: Es springt zum vorherigen Spieler und nimmt dessen <b>letzte Aufnahme</b> zurück (Score + Log),
+            damit du sie korrigiert neu eingeben kannst.
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="hd">
+          <h2>Wurf-Eingabe</h2>
+          <div class="seg">
+            <span class="label">Darts im Zug</span>
+            <span class="status"><strong id="dartsLbl">0</strong>/3</span>
+            <span class="label">Mult</span>
+            <span class="status mono"><strong id="multLbl">S</strong></span>
+          </div>
+        </div>
+        <div class="bd">
+          <div class="row" style="align-items:center">
+            <div class="seg" style="flex: 1 1 380px;">
+              <button id="mSingle" class="small">Single</button>
+              <button id="mDouble" class="small primary">Double</button>
+              <button id="mTriple" class="small primary">Triple</button>
+            </div>
+            <div class="seg" style="flex: 1 1 260px; justify-content:flex-end;">
+              <span class="label">Letzter Wurf</span>
+              <span class="status mono"><strong id="lastThrowLbl">—</strong></span>
+            </div>
+          </div>
+
+          <div class="kpi" style="margin-top:12px;">
+            <div class="box">
+              <div class="t">Letzte Aufnahme (Anzeige)</div>
+              <div class="v mono" id="turnThrowsLbl">—</div>
+              <div class="muted" id="turnSumLbl" style="margin-top:6px;">Summe: —</div>
+            </div>
+            <div class="box">
+              <div class="t">Checkout / Setup</div>
+              <div class="checkoutLines">
+                <div class="line" id="co1">—</div>
+                <div class="line" id="co2">—</div>
+                <div class="line" id="co3">—</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top: 14px;">
+            <div class="muted" style="font-size:12px; margin-bottom:8px;">Feld wählen (klick = Wurf übernehmen)</div>
+            <div class="fields" id="fields"></div>
+          </div>
+
+          <div class="note">
+            Regeln: <b>Double-Out</b> (Checkout nur mit Double). Bust: Score &lt; 0, = 1 oder Checkout ohne Double → ganzer Zug zählt nicht.
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="card" style="margin-top:14px;">
+      <div class="hd">
+        <h2>Aktuelle Rangliste</h2>
+        <div class="seg">
+          <span class="label">Beste Aufnahme „heute“</span>
+          <span class="status"><strong>aus internem Log</strong></span>
+        </div>
+      </div>
+      <div class="bd">
+        <table id="lbTable">
+          <thead>
+            <tr>
+              <th style="width:10%">Platz</th>
+              <th style="width:35%">Spieler</th>
+              <th style="width:15%">Restscore</th>
+              <th style="width:20%">Beste Aufnahme heute</th>
+              <th style="width:20%">Matches</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
